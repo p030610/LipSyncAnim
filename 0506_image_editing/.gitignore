@@ -1,0 +1,27 @@
+# Generated experiment outputs
+outputs/
+**/outputs/
+
+# Binary media and image artifacts
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.avi
+*.mov
+*.wav
+*.npy
+
+# Reference papers and downloaded sidecar files
+paper/
+*.pdf
+*:Zone.Identifier
+
+# Local compatibility symlinks from the original experiment workspace
+cam01_12_elastica_edge_poisson
+cam01_12_elastica_skinfill_only
+fast_image_inpainting_based_on_coherence_transport_*
+
+# Python/runtime cache
+__pycache__/
+*.pyc

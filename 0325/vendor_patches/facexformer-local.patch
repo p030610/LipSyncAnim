@@ -1,0 +1,22 @@
+diff --git a/network/models/facexformer.py b/network/models/facexformer.py
+index 869e8e8..7975d00 100644
+--- a/network/models/facexformer.py
++++ b/network/models/facexformer.py
+@@ -191,7 +191,9 @@ class FaceXFormer(nn.Module):
+     def __init__(self):
+         super(FaceXFormer, self).__init__()
+ 
+-        swin_v2 = swin_b(weights='IMAGENET1K_V1')
++        # The released FaceXFormer checkpoint contains the complete backbone.
++        # Avoid downloading a second set of ImageNet weights during inference.
++        swin_v2 = swin_b(weights=None)
+         self.backbone = torch.nn.Sequential(*(list(swin_v2.children())[:-1]))
+         self.target_layer_names = ['0.1', '0.3', '0.5', '0.7']
+         self.multi_scale_features = []
+@@ -285,4 +287,4 @@ class FaceXFormer(nn.Module):
+         visibility_indices = (tasks == 5)
+         visibility_output = visibility_output[visibility_indices]
+     
+-        return landmark_output, headpose_output, attribute_output, visibility_output, age_output, gender_output, race_output, seg_output
+\ No newline at end of file
++        return landmark_output, headpose_output, attribute_output, visibility_output, age_output, gender_output, race_output, seg_output

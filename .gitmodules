@@ -1,0 +1,12 @@
+[submodule "0325/vendor/HDTF"]
+	path = 0325/vendor/HDTF
+	url = https://github.com/MRzzm/HDTF.git
+[submodule "0325/vendor/LatentSync"]
+	path = 0325/vendor/LatentSync
+	url = https://github.com/bytedance/LatentSync.git
+[submodule "0325/vendor/ProPainter"]
+	path = 0325/vendor/ProPainter
+	url = https://github.com/sczhou/ProPainter.git
+[submodule "0325/vendor/facexformer"]
+	path = 0325/vendor/facexformer
+	url = https://github.com/Kartik-3004/facexformer.git

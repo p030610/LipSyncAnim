@@ -1,0 +1,13 @@
+P8_101 image + P1_33 audio
+Fixed 10 cases copied from 0408 for stable comparison.
+
+frame000
+frame031
+frame062
+frame092
+frame123
+frame154
+frame185
+frame215
+frame246
+frame277

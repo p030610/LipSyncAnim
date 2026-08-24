@@ -1,0 +1,24 @@
+project:
+  name: teeth_cls_0404
+  output_dir: runs/teeth_cls_0404
+
+data:
+  audio_root: data/processed/features_layer6
+  label_root: /home/shikuawo/Wav2vec2.0/frontalized_facial81_with_only_trainsets
+  feature_dim: 768
+  context_frames: 2
+  video_to_audio_scale: 1.6666667
+
+model:
+  hidden_dim: 512
+  latent_dim: 256
+  dropout: 0.2
+
+train:
+  seed: 42
+  batch_size: 64
+  epochs: 100
+  lr: 0.0002
+  weight_decay: 0.01
+  early_stopping_patience: 20
+  early_stopping_min_delta: 0.0001

@@ -1,0 +1,55 @@
+project:
+  name: stage1_0404_landmark_teacherembed
+  output_dir: runs/stage1_landmark_teacherembed
+
+data:
+  audio_root: data/processed/features_layer6
+  landmark_root: /home/shikuawo/Wav2vec2.0/frontalized_facial81_with_only_trainsets
+  teacher_embed_path: data/processed/moco_landmark_out_teeth_overfit_k_64/final_all_embeds.npy
+  split_path: data/splits/roi_av_clip_split_v1.json
+  feature_dim: 768
+  geometry_dim: 81
+  num_points: 40
+  context_frames: 2 
+  sequence_length: 11
+  sequence_stride: 1
+  video_to_audio_scale: 1.6666667
+
+model:
+  hidden_dim: 512
+  latent_dim: 256
+  node_dim: 128
+  teacher_embed_dim: 768
+  temporal_layers: 2
+  graph_layers: 3
+  dropout: 0.1
+  predict_delta_from_mean: true
+  use_teeth_control: false
+
+loss:
+  coord: 1.0
+  inner_coord: 1.0
+  outer_coord: 0.8
+  teacher: 0.05
+  teeth: 0.0
+  inner_teeth: 0.0
+  outer_teeth: 0.0
+  ratio: 0.0
+  center: 0.1
+  closure: 0.0
+  containment: 0.2
+  edge: 0.2
+  laplacian: 0.1
+  symmetry: 0.05
+  aperture: 0.1
+  velocity: 0.1
+  accel: 0.02
+
+train:
+  seed: 42
+  batch_size: 64
+  epochs: 200
+  lr: 0.0002
+  weight_decay: 0.01
+  early_stopping_patience: 20
+  early_stopping_min_delta: 0.0001

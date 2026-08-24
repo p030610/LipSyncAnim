@@ -1,0 +1,52 @@
+project:
+  name: teeth_cls_0325
+  output_dir: runs/teeth_cls
+
+data:
+  audio_root: data/processed/features_layer6
+  landmark_root: 0319/frontalized_facial81_with_only_trainsets
+  split_path: data/splits/roi_av_clip_split_v1.json
+  feature_dim: 768
+  geometry_dim: 81
+  num_points: 40
+  context_frames: 2
+  sequence_length: 11
+  sequence_stride: 1
+  video_to_audio_scale: 1.6666667
+
+model:
+  hidden_dim: 512
+  latent_dim: 256
+  node_dim: 128
+  temporal_layers: 2
+  graph_layers: 3
+  dropout: 0.1
+  predict_delta_from_mean: false
+  use_teeth_control: false
+
+loss:
+  coord: 0.0
+  inner_coord: 0.0
+  outer_coord: 0.0
+  teeth: 1.0
+  inner_teeth: 0.0
+  outer_teeth: 0.0
+  ratio: 0.0
+  center: 0.0
+  closure: 0.0
+  containment: 0.0
+  edge: 0.0
+  laplacian: 0.0
+  symmetry: 0.0
+  aperture: 0.0
+  velocity: 0.0
+  accel: 0.0
+
+train:
+  seed: 42
+  batch_size: 64
+  epochs: 100
+  lr: 0.0002
+  weight_decay: 0.01
+  early_stopping_patience: 20
+  early_stopping_min_delta: 0.0001

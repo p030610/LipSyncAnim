@@ -1,0 +1,35 @@
+# 任务：改进 ExemplarInpainter v6，强化距离权重以实现自然皮肤渐变
+
+## 1. 核心诊断 (Diagnosis)
+当前 v6 版本的 `filled_base` 仍存在“色块感”或“卷入深色”的问题。
+- 原因：距离惩罚（Distance Penalty）力度不足，且算法未能在数学上强制要求填充块遵循面部光影的低频渐变 [cite: 14, 16]。
+- 目标：通过强化距离权重和引入“阴影引导（Shading-Guided）”逻辑，让皮肤底色从空洞边缘均匀、顺滑地展开 [cite: 1, 13]。
+
+## 2. 修改指令 (Implementation Instructions)
+
+请在 `exemplar_inpainter.py` 中执行以下逻辑重构：
+
+### A. 强化距离指数惩罚 (Exponential Distance Penalty)
+目前的线性惩罚不足以限制远程像素。请修改 `_find_best_source_patch`：
+1. 计算源块中心到目标点的欧氏距离 $d$ 。
+2. 引入指数衰减权重：$Weight = \exp(d^2 / (2 \cdot \sigma^2))$。
+3. 最终代价函数：$Total\_Cost = SSD(shifted\_patches) \cdot Weight$。
+   - 目的：让算法极度偏好“邻居”皮肤，从而维持局部色调的高度一致性。
+
+### B. 实现“阴影+残差”两阶段填充 (Shading + Residual Fill)
+为了产生真正的渐变，请重构 `fill` 函数的逻辑 ：
+1. **低频拟合**：在迭代前，采样 hole 周围 20px 区域，使用二元二次多项式（Quadratic Surface）拟合出一个平滑的亮度渐变面 $S$。
+2. **残差搜索**：在块匹配阶段，不再匹配原始颜色，而是匹配“原始图像减去拟合面”后的残差（Residual）。
+3. **合成输出**：将搜到的皮肤质感块（Texture）重新叠加在拟合出的渐变面 $S$ 上。
+   - 目的：由数学公式保证“渐变（Gradation）”，由 Exemplar 保证“质感” [cite: 12, 13]。
+
+### C. 优化搜索源与色差门限 (Search Optimization)
+1. **收缩搜索环**：将 `source_radius` 缩短（建议 15-25px），并动态调整 `source_outer_band` [cite: 10, 11]。
+2. **亮度保护**：在 `_build_source_region` 中，剔除亮度低于边缘平均值 85% 的候选块，杜绝卷入鼻翼阴影或胡须深色 [cite: 11, 15]。
+
+### D. 参数微调 (Parameters)
+- `patch_size`: 设为 11 [cite: 11]。
+- `color_tolerance`: 降低至 12-15 之间，提高匹配严苛度 [cite: 11]。
+
+## 3. 预期结果
+生成的 `filled_base` 不再是死板的色块，而是一个从边缘自然向中心过渡、带有微弱皮肤质感的低频底板。
